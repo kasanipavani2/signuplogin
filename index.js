@@ -1,14 +1,17 @@
-
-function signup(userName) {
+function login(userName, password) {
     let users = ["pavan", "kiran", "sai", "teja"];
 
-    if (users.includes(userName)) {
-        return "User Already Registered, Please Login";
-    } else {
-        users.push(userName);
-        return "Signup Successful, Please Login";
+    if (!users.includes(userName)) {
+        return "User Not Found, Please Signup";
     }
+
+    if (password !== "Emp@123") {
+        return "Wrong Password....";
+    }
+
+    return "Login Successful...";
 }
 
-console.log(signup("pavan"));   
-console.log(signup("john"));    
+console.log(login("pavan", "Emp@123")); 
+console.log(login("john", "Emp@123"));  
+console.log(login("sai", "12345"));     
